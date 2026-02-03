@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTRONICS ORDERING WEBSITE</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<body>
+
+    <h2>Login</h2>
+
+    <!-- The 'action' attribute specifies where to send the form data (a server-side script) -->
+    <!-- The 'method' attribute is set to 'post' for secure data transmission -->
+    <form action="/login" method="post">
+        
+        <div>
+            <label for="username">Username:</label>
+            <!-- The 'type="text"' is for standard text input -->
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div>
+            <label for="password">Password:</label>
+            <!-- The 'type="password"' obscures the input characters (e.g., with asterisks or dots) -->
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div>
+            <!-- The 'type="submit"' creates the login button -->
+            <button type="submit">Login</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
