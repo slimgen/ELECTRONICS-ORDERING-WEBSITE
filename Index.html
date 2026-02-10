@@ -4,31 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELECTRONICS ORDERING WEBSITE</title>
-    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        /* Basic styling to separate the actions visually */
+        .form-actions {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .signup-prompt {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            text-align: center;
+        }
+        .signup-btn {
+            background-color: #28a745; /* Green for "New" or "Create" */
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
 
     <h2>Login</h2>
 
-    <!-- The 'action' attribute specifies where to send the form data (a server-side script) -->
-    <!-- The 'method' attribute is set to 'post' for secure data transmission -->
     <form action="/login" method="post">
         
         <div>
             <label for="username">Username:</label>
-            <!-- The 'type="text"' is for standard text input -->
             <input type="text" id="username" name="username" required>
         </div>
 
         <div>
             <label for="password">Password:</label>
-            <!-- The 'type="password"' obscures the input characters (e.g., with asterisks or dots) -->
             <input type="password" id="password" name="password" required>
         </div>
 
-        <div>
-            <!-- The 'type="submit"' creates the login button -->
+        <div class="form-actions">
             <button type="submit">Login</button>
+        </div>
+
+        <div class="signup-prompt">
+            <p>New to our electronics store?</p>
+            <a href="/signup.html" class="signup-btn">Create an Account</a>
         </div>
 
     </form>

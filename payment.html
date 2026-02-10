@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechOrder</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .payment-window { background: white; width: 100%; max-width: 500px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; }
+        
+        /* Order Summary Header */
+        .summary { background: #333; color: white; padding: 20px; text-align: center; }
+        .amount { font-size: 2rem; font-weight: bold; color: #f0c14b; }
+
+        .payment-body { padding: 20px; }
+        
+        /* Tabs for Payment Method */
+        .tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; }
+        .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: bold; color: #666; }
+        .tab.active { color: #007bff; border-bottom: 2px solid #007bff; }
+
+        /* Form Styling */
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+        
+        .row { display: flex; gap: 10px; }
+        
+        .pay-btn { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .pay-btn:hover { background: #218838; }
+
+        .secure-note { text-align: center; font-size: 0.75rem; color: #888; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="payment-window">
+    <div class="summary">
+        <div>Total Amount Due</div>
+        <div class="amount">$1,548.99</div>
+    </div>
+
+    <div class="payment-body">
+        <div class="tabs">
+            <div class="tab active">MasterCard</div>
+            <div class="tab">Mobile Payment</div>
+        </div>
+
+        <form id="payment-form">
+            <div class="input-group">
+                <label for="cardname">Cardholder Name</label>
+                <input type="text" id="cardname" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-group">
+                <label for="cardnum">MasterCard Number</label>
+                <input type="text" id="cardnum" placeholder="5100 0000 0000 0000" maxlength="19" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group" style="flex: 2;">
+                    <label for="exp">Expiry Date</label>
+                    <input type="text" id="exp" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label for="cvv">CVV</label>
+                    <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <div class="input-group" id="mobile-section" style="display:none;">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+1 234 567 890">
+            </div>
+
+            <button type="submit" class="pay-btn">Complete Purchase</button>
+        </form>
+
+        <p class="secure-note">🔒 SSL Encrypted & Secure Payment Processing</p>
+    </div>
+</div>
+
+<script>
+    // Simple script to toggle between Card and Mobile
+    const tabs = document.querySelectorAll('.tab');
+    const mobileField = document.getElementById('mobile-section');
+    const cardFields = document.querySelectorAll('.input-group:not(#mobile-section)');
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            if(index === 1) { // Mobile Payment
+                mobileField.style.display = 'block';
+                // You'd hide card fields here in a real app
+            } else {
+                mobileField.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

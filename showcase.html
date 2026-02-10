@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase - TechOrder Electronics</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f9f9f9; }
+        
+        /* Navigation Header */
+        header { background: #333; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .cart-status { background: #ff9900; padding: 5px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+        /* Product Card */
+        .product-card { background: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-image { height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; color: #999; }
+        .product-info { padding: 15px; }
+        .product-price { color: #b12704; font-size: 1.2rem; font-weight: bold; margin: 10px 0; }
+        .add-btn { width: 100%; padding: 10px; background: #f0c14b; border: 1px solid #a88734; border-radius: 3px; cursor: pointer; }
+        .add-btn:hover { background: #e2b138; }
+
+        /* Simple Footer */
+        footer { text-align: center; padding: 2rem; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TechOrder</h1>
+        <div class="cart-status">🛒 Cart (0)</div>
+    </header>
+
+    <div class="container">
+        <h2>Latest Electronics</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-image">Laptop Pro 15"</div>
+                <div class="product-info">
+                    <h3>High-End Laptop</h3>
+                    <p>32GB RAM, 1TB SSD, Next-gen GPU.</p>
+                    <div class="product-price">$1,299.00</div>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">Wireless Headphones</div>
+                <div class="product-info">
+                    <h3>Noise Cancelling Audio</h3>
+                    <p>Over-ear, 40h battery life, Deep Bass.</p>
+                    <div class="product-price">$249.99</div>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">Smartphone X</div>
+                <div class="product-info">
+                    <h3>OLED Display Phone</h3>
+                    <p>6.7" Screen, Triple Camera System.</p>
+                    <div class="product-price">$899.00</div>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">Smart Watch</div>
+                <div class="product-info">
+                    <h3>Fitness Tracker Pro</h3>
+                    <p>Heart rate, GPS, Water resistant.</p>
+                    <div class="product-price">$199.00</div>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 TechOrder Electronics Store. All rights reserved.
+    </footer>
+
+</body>
+</html>
