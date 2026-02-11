@@ -1,17 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadget Chamber - Premium Electronics</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/menu.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome 6 (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files - USING ABSOLUTE PATHS -->
+    <link rel="stylesheet" href="/gadget-chamber/frontend/css/main.css">
+    <link rel="stylesheet" href="/gadget-chamber/frontend/css/layout.css">
+    
+    <style>
+        /* EMERGENCY FALLBACK STYLES - This will work even if CSS files fail */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        .navbar { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 16px 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo i { font-size: 32px; color: #4cc9f0; }
+        .logo span { font-size: 1.5rem; font-weight: 700; color: white; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; }
+        .nav-right { display: flex; align-items: center; gap: 24px; }
+        .search-bar { display: flex; background: rgba(255,255,255,0.1); border-radius: 40px; padding: 4px; }
+        .search-bar input { background: transparent; border: none; padding: 12px 20px; color: white; width: 260px; }
+        .search-bar button { background: #4361ee; border: none; border-radius: 40px; padding: 12px 24px; color: white; cursor: pointer; }
+        .nav-icons { display: flex; gap: 20px; }
+        .nav-icon { color: white; font-size: 1.2rem; position: relative; }
+        .badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 999px; }
+        .user-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 10px 20px; border-radius: 30px; cursor: pointer; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #1e293b, #0f172a); min-height: 600px; display: flex; align-items: center; }
+        .slide { display: flex; align-items: center; gap: 60px; }
+        .slide-content { flex: 1; color: white; }
+        .slide-content h1 { font-size: 3.5rem; color: white; margin-bottom: 20px; }
+        .slide-content p { font-size: 1.2rem; color: rgba(255,255,255,0.9); margin-bottom: 30px; }
+        .btn-primary { background: #4361ee; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        
+        /* Categories */
+        .categories-section { padding: 80px 0; background: white; }
+        .section-header { text-align: center; margin-bottom: 48px; }
+        .section-header h2 { font-size: 2.5rem; color: #1e293b; }
+        .categories-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+        .category-card { background: white; border-radius: 12px; padding: 32px 24px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; text-decoration: none; }
+        .category-icon { width: 80px; height: 80px; background: #4361ee; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .category-icon i { font-size: 32px; color: white; }
+        .category-card h3 { color: #1e293b; margin-bottom: 8px; }
+        
+        /* Products */
+        .featured-section { padding: 80px 0; background: #f8fafc; }
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .product-image { position: relative; padding-top: 100%; overflow: hidden; }
+        .product-image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .product-name { font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-bottom: 8px; }
+        .product-price { display: flex; align-items: center; gap: 12px; }
+        .current-price { font-size: 1.2rem; font-weight: 700; color: #4361ee; }
+        
+        /* Footer */
+        .footer { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 60px 0 20px; color: white; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; }
+        
+        @media (max-width: 992px) {
+            .categories-grid { grid-template-columns: repeat(3, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .slide { flex-direction: column; text-align: center; }
+        }
+        @media (max-width: 768px) {
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
-
 <body>
     <!-- Navigation -->
     <nav class="navbar">
@@ -29,29 +100,37 @@
                     <a href="#">Support</a>
                 </div>
             </div>
-
+            
             <div class="nav-right">
                 <div class="search-bar">
                     <input type="text" placeholder="Search for gadgets..." id="searchInput">
-                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
                 </div>
                 <div class="nav-icons">
                     <a href="#" class="nav-icon" id="wishlistBtn">
                         <i class="far fa-heart"></i>
-                        <span class="badge">0</span>
+                        <span class="badge" id="wishlistCount">0</span>
                     </a>
                     <a href="cart.html" class="nav-icon">
                         <i class="fas fa-shopping-cart"></i>
                         <span class="badge" id="cartCount">0</span>
                     </a>
-                    <div class="user-menu" id="userMenu">
+                    <div class="user-menu">
                         <button class="user-btn">
                             <i class="far fa-user"></i>
+                            <span>Account</span>
                         </button>
-                        <div class="user-dropdown">
-                            <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
-                            <a href="orders.html"><i class="fas fa-box"></i> Orders</a>
-                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        <div class="user-dropdown" style="display: none; position: absolute; background: white; border-radius: 12px; padding: 8px; min-width: 200px; right: 0; margin-top: 10px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+                            <a href="profile.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #1e293b; text-decoration: none;">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a>
+                            <a href="orders.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #1e293b; text-decoration: none;">
+                                <i class="fas fa-box"></i> Orders
+                            </a>
+                            <hr style="margin: 8px 0; border: none; border-top: 1px solid #e2e8f0;">
+                            <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #ef4444; text-decoration: none;">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -74,13 +153,13 @@
                     <a href="#" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="slide-image">
-                    <img src="assets/images/rtx-4090.png" alt="RTX 4090">
+                    <img src="https://placehold.co/600x400/4361ee/white?text=RTX+4090" alt="RTX 4090">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Categories -->
+    <!-- Categories Section -->
     <section class="categories-section">
         <div class="container">
             <div class="section-header">
@@ -142,9 +221,139 @@
                 <p>Handpicked tech for you</p>
                 <a href="menu.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
             </div>
-
+            
             <div class="products-grid" id="featuredProducts">
-                <!-- Products will be loaded via JavaScript -->
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">
+                        <span class="badge-new">NEW</span>
+                    </div>
+                    <div class="product-image">
+                        <img src="https://placehold.co/400x400/4361ee/white?text=MacBook+Pro" alt="MacBook Pro">
+                        <div class="product-overlay">
+                            <button><i class="fas fa-eye"></i></button>
+                            <button><i class="fas fa-shopping-cart"></i></button>
+                            <button><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Laptops</div>
+                        <h3 class="product-name">
+                            <a href="#">MacBook Pro 16" M3</a>
+                        </h3>
+                        <div class="product-price">
+                            <span class="current-price">₦2,450,000</span>
+                            <span class="old-price">₦2,650,000</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(24)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge">
+                        <span class="badge-hot">HOT</span>
+                    </div>
+                    <div class="product-image">
+                        <img src="https://placehold.co/400x400/3a56d4/white?text=iPhone+15" alt="iPhone 15">
+                        <div class="product-overlay">
+                            <button><i class="fas fa-eye"></i></button>
+                            <button><i class="fas fa-shopping-cart"></i></button>
+                            <button><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Smartphones</div>
+                        <h3 class="product-name">
+                            <a href="#">iPhone 15 Pro Max</a>
+                        </h3>
+                        <div class="product-price">
+                            <span class="current-price">₦1,250,000</span>
+                            <span class="old-price">₦1,350,000</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(56)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">
+                        <span class="badge-sale">SALE</span>
+                    </div>
+                    <div class="product-image">
+                        <img src="https://placehold.co/400x400/4895ef/white?text=Sony+WH-1000XM5" alt="Sony Headphones">
+                        <div class="product-overlay">
+                            <button><i class="fas fa-eye"></i></button>
+                            <button><i class="fas fa-shopping-cart"></i></button>
+                            <button><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Audio</div>
+                        <h3 class="product-name">
+                            <a href="#">Sony WH-1000XM5</a>
+                        </h3>
+                        <div class="product-price">
+                            <span class="current-price">₦245,000</span>
+                            <span class="old-price">₦295,000</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(128)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-badge">
+                        <span class="badge-hot">HOT</span>
+                    </div>
+                    <div class="product-image">
+                        <img src="https://placehold.co/400x400/3f37c9/white?text=PS5" alt="PS5">
+                        <div class="product-overlay">
+                            <button><i class="fas fa-eye"></i></button>
+                            <button><i class="fas fa-shopping-cart"></i></button>
+                            <button><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Gaming</div>
+                        <h3 class="product-name">
+                            <a href="#">PS5 Digital Edition</a>
+                        </h3>
+                        <div class="product-price">
+                            <span class="current-price">₦485,000</span>
+                            <span class="old-price">₦525,000</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(89)</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -179,7 +388,7 @@
         </div>
     </section>
 
-    <!-- Why Choose Us -->
+    <!-- Features Section -->
     <section class="features-section">
         <div class="container">
             <div class="features-grid">
@@ -224,7 +433,7 @@
                         <a href="#"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
-
+                
                 <div class="footer-section">
                     <h4>Shop</h4>
                     <a href="#">Laptops</a>
@@ -233,7 +442,7 @@
                     <a href="#">Gaming</a>
                     <a href="#">Accessories</a>
                 </div>
-
+                
                 <div class="footer-section">
                     <h4>Support</h4>
                     <a href="#">Contact Us</a>
@@ -242,7 +451,7 @@
                     <a href="#">FAQs</a>
                     <a href="#">Track Order</a>
                 </div>
-
+                
                 <div class="footer-section">
                     <h4>Contact</h4>
                     <p><i class="fas fa-map-marker-alt"></i> 123 Tech Hub, Lagos</p>
@@ -250,7 +459,7 @@
                     <p><i class="fas fa-envelope"></i> support@gadgetchamber.com</p>
                 </div>
             </div>
-
+            
             <div class="footer-bottom">
                 <p>&copy; 2024 Gadget Chamber. All rights reserved.</p>
                 <div class="payment-methods">
@@ -263,11 +472,56 @@
         </div>
     </footer>
 
-    <script src="js/config/api.js"></script>
-    <script src="js/utils/storage.js"></script>
-    <script src="js/utils/auth.js"></script>
-    <script src="js/products/products.js"></script>
-    <script src="js/main.js"></script>
-</body>
+    <script>
+        // Simple logout function
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#logoutBtn')) {
+                e.preventDefault();
+                localStorage.removeItem('gadget_token');
+                localStorage.removeItem('gadget_user');
+                alert('You have been logged out!');
+                window.location.href = 'login.html';
+            }
+        });
 
+        // Toggle user dropdown
+        document.querySelector('.user-btn')?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const dropdown = document.querySelector('.user-dropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            const dropdown = document.querySelector('.user-dropdown');
+            if (dropdown) dropdown.style.display = 'none';
+        });
+
+        // Countdown timer
+        function startCountdown() {
+            let timeLeft = 2 * 24 * 60 * 60 + 12 * 60 * 60 + 45 * 60 + 30; // 2 days, 12 hours, 45 minutes, 30 seconds
+            
+            const timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    return;
+                }
+                
+                timeLeft--;
+                
+                const days = Math.floor(timeLeft / (24 * 60 * 60));
+                const hours = Math.floor((timeLeft % (24 * 60 * 60)) / (60 * 60));
+                const minutes = Math.floor((timeLeft % (60 * 60)) / 60);
+                const seconds = timeLeft % 60;
+                
+                document.querySelector('.days').textContent = days.toString().padStart(2, '0');
+                document.querySelector('.hours').textContent = hours.toString().padStart(2, '0');
+                document.querySelector('.minutes').textContent = minutes.toString().padStart(2, '0');
+                document.querySelector('.seconds').textContent = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+        
+        startCountdown();
+    </script>
+</body>
 </html>
