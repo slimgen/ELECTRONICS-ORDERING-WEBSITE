@@ -1,0 +1,366 @@
+/* Gadget Chamber - Products/Menu Page Styles */
+
+.menu-hero {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    padding: 60px 0;
+    color: white;
+    text-align: center;
+}
+
+.menu-hero h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.menu-hero p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Shop Layout */
+.shop-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+/* Sidebar Filters */
+.shop-sidebar {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.filter-section {
+    margin-bottom: 32px;
+}
+
+.filter-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-section h3 i {
+    color: #4361ee;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.filter-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4361ee;
+}
+
+.price-range {
+    padding: 8px 0;
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.price-inputs input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.price-slider {
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    -webkit-appearance: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #4361ee;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-filter,
+.btn-clear {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filter {
+    background: #4361ee;
+    color: white;
+}
+
+.btn-filter:hover {
+    background: #3a56d4;
+}
+
+.btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-clear:hover {
+    background: #e2e8f0;
+}
+
+/* Shop Main Content */
+.shop-main {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.results-count {
+    color: #475569;
+}
+
+.results-count span {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sort-options select {
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background: white;
+    cursor: pointer;
+}
+
+.view-options {
+    display: flex;
+    gap: 8px;
+}
+
+.view-btn {
+    padding: 10px;
+    background: none;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: #4361ee;
+    border-color: #4361ee;
+    color: white;
+}
+
+/* Product Grid View */
+.products-grid.view-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Product List View */
+.products-grid.view-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.products-grid.view-list .product-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    padding: 16px;
+}
+
+.products-grid.view-list .product-image {
+    padding-top: 75%;
+}
+
+.products-grid.view-list .product-overlay {
+    display: none;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.page-item {
+    list-style: none;
+}
+
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    color: #475569;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.page-link:hover,
+.page-item.active .page-link {
+    background: #4361ee;
+    border-color: #4361ee;
+    color: white;
+}
+
+.page-link i {
+    font-size: 0.8rem;
+}
+
+/* Product Details Page */
+.product-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding: 40px 0;
+}
+
+.product-gallery {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.main-image {
+    position: relative;
+    padding-top: 100%;
+    margin-bottom: 16px;
+}
+
+.main-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.thumbnail-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.thumbnail {
+    padding-top: 100%;
+    position: relative;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnail.active {
+    border-color: #4361ee;
+}
+
+.thumbnail img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-info-details {
+    padding: 24px;
+}
+
+.product-title {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.product-sku {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.product-availability {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.product-price-large {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color:

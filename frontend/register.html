@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Chamber - Sign Up</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Benefits -->
+        <div class="auth-left">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <h1>Join Gadget Chamber</h1>
+                <p>Create an account and get exclusive access to the latest gadgets, deals, and tech innovations.</p>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-gift"></i>
+                        <h3>Welcome Bonus</h3>
+                        <p>Get 10% off your first purchase</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-tags"></i>
+                        <h3>Member Deals</h3>
+                        <p>Exclusive discounts on premium gadgets</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Early Access</h3>
+                        <p>Pre-order new releases before anyone else</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Registration Form -->
+        <div class="auth-right">
+            <div class="auth-form-wrapper">
+                <div class="logo-section">
+                    <i class="fas fa-bolt logo-icon"></i>
+                    <h2>Create Account</h2>
+                    <p class="tagline">Start your tech journey today</p>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <!-- Name & Phone Row -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="fullName">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input type="text" id="fullName" name="full_name" placeholder="John Doe" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                Phone
+                            </label>
+                            <input type="tel" id="phone" name="phone" placeholder="0801 234 5678" required>
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Password Row -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="password" name="password" placeholder="Create password"
+                                    required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="confirmPassword">
+                                <i class="fas fa-check-circle"></i>
+                                Confirm
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="confirmPassword" name="confirm_password"
+                                    placeholder="Confirm password" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="confirmError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Password Strength Meter -->
+                    <div class="password-strength">
+                        <div class="strength-meter">
+                            <div class="meter-bar" id="strengthBar"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Enter a strong password</span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label for="address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Delivery Address
+                        </label>
+                        <input type="text" id="address" name="address" placeholder="Street address" required>
+                    </div>
+
+                    <!-- City & Region -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <input type="text" name="city" placeholder="City" required>
+                        </div>
+                        <div class="form-group half">
+                            <input type="text" name="region" placeholder="State/Region" required>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="form-group terms">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy
+                                    Policy</a></span>
+                        </label>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="auth-btn" id="registerBtn">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <!-- Login Link -->
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html"><strong>Sign in</strong></a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/config/api.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validator.js"></script>
+    <script src="js/utils/auth.js"></script>
+    <script src="js/auth/register.js"></script>
+</body>
+
+</html>

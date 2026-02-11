@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Chamber - Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Navigation (same as showcase) -->
+    <nav class="navbar">
+        <!-- Same nav code from index.html -->
+    </nav>
+
+    <div class="checkout-container">
+        <div class="container">
+            <div class="checkout-header">
+                <h1><i class="fas fa-lock"></i> Secure Checkout</h1>
+                <div class="checkout-steps">
+                    <div class="step completed">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Cart</span>
+                    </div>
+                    <div class="step active">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Payment</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Confirm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Main Checkout Form -->
+                <div class="checkout-main">
+                    <!-- Delivery Address -->
+                    <div class="checkout-section">
+                        <h2><i class="fas fa-map-marker-alt"></i> Delivery Address</h2>
+                        <div class="address-card selected">
+                            <div class="address-radio">
+                                <input type="radio" name="address" id="address1" checked>
+                            </div>
+                            <div class="address-details">
+                                <label for="address1">
+                                    <strong>Home Address</strong>
+                                    <p>15 Admiralty Way, Lekki Phase 1, Lagos</p>
+                                    <span>+234 802 345 6789</span>
+                                </label>
+                            </div>
+                            <button class="btn-edit"><i class="fas fa-pen"></i></button>
+                        </div>
+
+                        <div class="address-card">
+                            <div class="address-radio">
+                                <input type="radio" name="address" id="address2">
+                            </div>
+                            <div class="address-details">
+                                <label for="address2">
+                                    <strong>Office</strong>
+                                    <p>25B Bishop Aboyade Cole, Victoria Island, Lagos</p>
+                                    <span>+234 809 876 5432</span>
+                                </label>
+                            </div>
+                            <button class="btn-edit"><i class="fas fa-pen"></i></button>
+                        </div>
+
+                        <button class="btn-add-address">
+                            <i class="fas fa-plus"></i> Add New Address
+                        </button>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+
+                        <div class="payment-methods">
+                            <div class="payment-method-card active" data-method="card">
+                                <div class="method-radio">
+                                    <input type="radio" name="payment" id="payCard" checked>
+                                </div>
+                                <div class="method-info">
+                                    <i class="fas fa-credit-card"></i>
+                                    <div>
+                                        <strong>Card Payment</strong>
+                                        <span>Visa, Mastercard, Verve</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="payment-method-card" data-method="transfer">
+                                <div class="method-radio">
+                                    <input type="radio" name="payment" id="payTransfer">
+                                </div>
+                                <div class="method-info">
+                                    <i class="fas fa-university"></i>
+                                    <div>
+                                        <strong>Bank Transfer</strong>
+                                        <span>Instant confirmation</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="payment-method-card" data-method="mobile">
+                                <div class="method-radio">
+                                    <input type="radio" name="payment" id="payMobile">
+                                </div>
+                                <div class="method-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>
+                                        <strong>Mobile Money</strong>
+                                        <span>OPay, Palmpay, Moniepoint</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Payment Form -->
+                        <div id="cardPaymentForm" class="payment-form active">
+                            <div class="form-row">
+                                <div class="form-group full">
+                                    <label>Card Number</label>
+                                    <div class="card-input-wrapper">
+                                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19"
+                                            id="cardNumber">
+                                        <div class="card-icons">
+                                            <i class="fab fa-cc-visa"></i>
+                                            <i class="fab fa-cc-mastercard"></i>
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" maxlength="5" id="expiryDate">
+                                </div>
+                                <div class="form-group half">
+                                    <label>CVV</label>
+                                    <div class="cvv-wrapper">
+                                        <input type="password" placeholder="123" maxlength="3" id="cvv">
+                                        <i class="fas fa-question-circle"
+                                            title="3-digit security code on back of card"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" placeholder="As shown on card" id="cardholderName">
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Form -->
+                        <div id="transferPaymentForm" class="payment-form">
+                            <div class="bank-transfer-info">
+                                <div class="bank-details">
+                                    <div class="bank-item">
+                                        <span>Bank:</span>
+                                        <strong>GTBank</strong>
+                                    </div>
+                                    <div class="bank-item">
+                                        <span>Account Name:</span>
+                                        <strong>Gadget Chamber NG</strong>
+                                    </div>
+                                    <div class="bank-item">
+                                        <span>Account Number:</span>
+                                        <strong>0123456789</strong>
+                                        <button class="btn-copy" onclick="copyAccountNumber()">
+                                            <i class="fas fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="transfer-instructions">
+                                    <p><i class="fas fa-info-circle"></i> Make transfer and click "I've Paid" to verify
+                                    </p>
+                                </div>
+                                <button class="btn-verify-transfer">
+                                    <i class="fas fa-check-circle"></i> I've Made Payment
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Money Form -->
+                        <div id="mobilePaymentForm" class="payment-form">
+                            <div class="mobile-money-options">
+                                <div class="mobile-provider">
+                                    <input type="radio" name="provider" id="opay" checked>
+                                    <label for="opay">
+                                        <img src="assets/icons/opay.png" alt="OPay">
+                                        <span>OPay</span>
+                                    </label>
+                                </div>
+                                <div class="mobile-provider">
+                                    <input type="radio" name="provider" id="palmpay">
+                                    <label for="palmpay">
+                                        <img src="assets/icons/palmpay.png" alt="Palmpay">
+                                        <span>Palmpay</span>
+                                    </label>
+                                </div>
+                                <div class="mobile-provider">
+                                    <input type="radio" name="provider" id="moniepoint">
+                                    <label for="moniepoint">
+                                        <img src="assets/icons/moniepoint.png" alt="Moniepoint">
+                                        <span>Moniepoint</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="0801 234 5678" id="mobileNumber">
+                            </div>
+                            <button class="btn-pay-mobile">
+                                Pay with Mobile Money
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary (Mobile) -->
+                    <div class="checkout-section mobile-summary">
+                        <h2>Order Summary</h2>
+                        <div class="mobile-order-items" id="mobileOrderItems">
+                            <!-- Items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="checkout-sidebar">
+                    <div class="summary-card">
+                        <h3>Your Order</h3>
+
+                        <div class="order-items" id="orderItems">
+                            <!-- Order items will be dynamically added -->
+                            <div class="order-item">
+                                <div class="item-image">
+                                    <img src="assets/images/iphone-15.jpg" alt="iPhone 15 Pro Max">
+                                    <span class="item-quantity">1x</span>
+                                </div>
+                                <div class="item-details">
+                                    <h4>iPhone 15 Pro Max</h4>
+                                    <p>256GB - Natural Titanium</p>
+                                </div>
+                                <div class="item-price">₦1,250,000</div>
+                            </div>
+
+                            <div class="order-item">
+                                <div class="item-image">
+                                    <img src="assets/images/airpods.jpg" alt="AirPods Pro">
+                                    <span class="item-quantity">1x</span>
+                                </div>
+                                <div class="item-details">
+                                    <h4>AirPods Pro (2nd Gen)</h4>
+                                    <p>With MagSafe</p>
+                                </div>
+                                <div class="item-price">₦245,000</div>
+                            </div>
+                        </div>
+
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span>Subtotal</span>
+                                <span>₦1,495,000</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Delivery Fee</span>
+                                <span>₦5,000</span>
+                            </div>
+                            <div class="price-row discount">
+                                <span>Discount (10%)</span>
+                                <span>-₦149,500</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>Total</span>
+                                <span>₦1,350,500</span>
+                            </div>
+                        </div>
+
+                        <div class="promo-code">
+                            <input type="text" placeholder="Promo code">
+                            <button>Apply</button>
+                        </div>
+
+                        <button class="btn-place-order" id="placeOrderBtn">
+                            <i class="fas fa-lock"></i>
+                            Place Order
+                        </button>
+
+                        <div class="secure-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>256-bit SSL Secure Payment</span>
+                        </div>
+
+                        <div class="payment-badges">
+                            <span>We Accept:</span>
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+
+                    <div class="support-card">
+                        <i class="fas fa-headset"></i>
+                        <h4>Need help?</h4>
+                        <p>Call us: +234 800 123 4567</p>
+                        <p>Chat with us <a href="#">here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="paymentSuccessModal" class="modal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p>Your order has been placed successfully</p>
+            <div class="order-confirmation">
+                <p>Order Number: <strong>GC-2024-12345</strong></p>
+                <p>We've sent a confirmation to your email</p>
+            </div>
+            <div class="modal-actions">
+                <a href="orders.html" class="btn-primary">Track Order</a>
+                <a href="menu.html" class="btn-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config/api.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/auth.js"></script>
+    <script src="js/cart/cart.js"></script>
+    <script src="js/checkout/checkout.js"></script>
+</body>
+
+</html>
